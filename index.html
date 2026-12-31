@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"AutoRepair","name":"Olivares Repuestos Coquimbo","url":"https://www.olivaresrepuestos.cl/","telephone":"+56974954942","email":"info@olivaresrepuestos.cl","address":{"@type":"PostalAddress","streetAddress":"Av. Baquedano 1041","addressLocality":"Coquimbo","addressCountry":"CL"},"openingHours":"Mo-Fr 09:00-18:00"},
+{"@type":"AutoRepair","name":"Olivares Repuestos Coquimbo","url":"https://www.olivaresrepuestos.cl/","telephone":"+56996495518","email":"info@olivaresrepuestos.cl","address":{"@type":"PostalAddress","streetAddress":"Av. Baquedano 1041","addressLocality":"Coquimbo","addressCountry":"CL"},"openingHours":"Mo-Fr 09:00-18:00"},
 {"@type":"AutoRepair","name":"Olivares Repuestos La Serena","url":"https://www.olivaresrepuestos.cl/","telephone":"+56996495518","email":"ventas.serena@olivaresrepuestos.cl","address":{"@type":"PostalAddress","streetAddress":"Av. Francisco de Aguirre 0135","addressLocality":"La Serena","addressCountry":"CL"},"openingHours":"Mo-Fr 09:00-18:00"}]}
 </script>
 </head>
@@ -57,7 +57,7 @@
 </div></section>
 
 <section id="repuestos" class="band"><div class="wrap">
-  <div class="head"><h2>Repuestos</h2><p>Agrega lo que necesitas y envíanos la lista por WhatsApp. Te confirmamos precio y disponibilidad para tu vehículo.</p></div>
+  <div class="head"><h2>Repuestos</h2><p>Toca «Cotizar» en el que necesitas y completa los datos de tu vehículo. Te confirmamos precio y disponibilidad por WhatsApp.</p></div>
   <p id="count" class="count" hidden><span id="result" role="status"></span> <button id="clear">Ver todos</button></p>
   <div id="grid" class="grid"></div>
 </div></section>
@@ -90,8 +90,9 @@
       </ul>
       <p>Para estos repuestos el VIN no basta: no siempre indica la pieza exacta.</p>
     </div>
-    <h3>Tu lista</h3>
+    <h3 id="mine" tabindex="-1">Vas a cotizar</h3>
     <ul id="list"></ul>
+    <a class="link" id="more" href="#repuestos">Agregar otro repuesto</a>
   </div>
   <form id="quote">
     <div class="two">
@@ -144,8 +145,8 @@
   <div>
     <h2>Visítanos</h2>
     <article><h3>Coquimbo</h3><p>Av. Baquedano 1041<br>Lunes a viernes, 9:00 a 18:00</p>
-      <p><a href="tel:+56974954942">+56 9 7495 4942</a><br><a href="mailto:info@olivaresrepuestos.cl">info@olivaresrepuestos.cl</a></p>
-      <p class="acts"><a class="btn line" href="https://goo.gl/maps/vmnoYkn4sgwVDxFy9">Cómo llegar</a><a class="btn line" href="https://wa.me/56974954942">WhatsApp</a></p></article>
+      <p><a href="tel:+56996495518">+56 9 9649 5518</a><br><a href="mailto:info@olivaresrepuestos.cl">info@olivaresrepuestos.cl</a></p>
+      <p class="acts"><a class="btn line" href="https://goo.gl/maps/vmnoYkn4sgwVDxFy9">Cómo llegar</a><a class="btn line" href="https://wa.me/56996495518">WhatsApp</a></p></article>
     <article><h3>La Serena</h3><p>Av. Francisco de Aguirre 0135<br>Lunes a viernes, 9:00 a 18:00</p>
       <p><a href="tel:+56996495518">+56 9 9649 5518</a><br><a href="mailto:ventas.serena@olivaresrepuestos.cl">ventas.serena@olivaresrepuestos.cl</a></p>
       <p class="acts"><a class="btn line" href="https://goo.gl/maps/iWhY5nuwX27zkVnG8">Cómo llegar</a><a class="btn line" href="https://wa.me/56996495518">WhatsApp</a></p></article>
