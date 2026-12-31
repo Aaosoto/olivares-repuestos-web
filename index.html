@@ -45,7 +45,7 @@
     <p>Vendemos el repuesto, reparamos la pieza y la probamos en banco. En Coquimbo y La Serena.</p>
     <form id="find" class="find" role="search">
       <label for="q">¿Qué repuesto buscas?</label>
-      <div><input id="q" type="search" placeholder="Ej.: regulador, bendix, 10W-40" autocomplete="off"><button class="btn red">Buscar</button></div>
+      <div><input id="q" type="search" placeholder="Ej.: bendix h100, GA041, 10W-40" autocomplete="off"><button class="btn red">Buscar</button></div>
     </form>
   </div>
 </div></section>
@@ -60,6 +60,13 @@
   <div class="head"><h2>Repuestos</h2><p>Agrega lo que necesitas y envíanos la lista por WhatsApp. Te confirmamos precio y disponibilidad para tu vehículo.</p></div>
   <p id="count" class="count" hidden><span id="result" role="status"></span> <button id="clear">Ver todos</button></p>
   <div id="grid" class="grid"></div>
+  <div id="catalogo" class="catalog">
+    <h3 id="cattitle">Catálogo</h3>
+    <p>Precios con IVA. Antes de vender confirmamos el stock y que la pieza sirva para tu vehículo.</p>
+    <div id="cats" class="chips" role="group" aria-label="Filtrar por tipo de repuesto"></div>
+    <ul id="products" class="products" aria-labelledby="cattitle"></ul>
+    <button id="more" class="btn more"></button>
+  </div>
 </div></section>
 
 <section id="numero" class="band"><div class="wrap">
@@ -160,6 +167,7 @@
 </div></footer>
 
 <a id="bar" class="bar" href="#cotizar" hidden></a>
+<script src="productos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
