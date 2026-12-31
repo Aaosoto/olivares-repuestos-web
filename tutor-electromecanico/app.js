@@ -1,34 +1,41 @@
 {
 const $=i=>document.getElementById(i);
-let P={},K='alternador',S={c:0,done:[],fin:0,hint:0,msg:[]},sample=null,ctl=null,busy=false;
+let P={},K='vehiculo',S={c:0,done:[],fin:0,hint:0,msg:[],sos:'',mal:[]},sample=null,ctl=null,busy=false;
 try{P=JSON.parse(localStorage.tutorAlt)||{}}catch(e){}
 if('n' in P)P={};P.r=P.r||{};
 const M=()=>SIM[K],cs=()=>M().C[S.c];
 function add(t,me){const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('chat').append(p);$('chat').scrollTop=1e6;return p}
 function say(role,content){S.msg.push({role,content});return add(content,role=='user')}
 const mins=()=>S.done.reduce((a,t)=>a+M().T[t][1],0),read=t=>cs().r[t]||M().ok[t];
-function score(){let n=0,g=0,m=0;for(const k in SIM)SIM[k].C.forEach((c,i)=>{const x=P.r[k+i];if(x){n++;m+=x.m;if(x.g)g++}});
- $('score').textContent=g+' de 12 resueltos';$('k3').textContent=g+' de 12';$('sc2').textContent=n?'Promedio de '+Math.round(m/n)+' min de pruebas por equipo. Cuenta tu último intento en cada caso.':'Tu resultado se guarda en este navegador.'}
+const EST={n:'Normal',m:'Fuera de lo normal',i:'No permite concluir'},est=t=>cs().r[t]?cs().r[t][2]||'m':'n',tag=t=>`<span class="est ${est(t)}">${EST[est(t)]}</span>`;
+function score(){let n=0,g=0,m=0,a=0;for(const k in SIM)SIM[k].C.forEach((c,i)=>{const x=P.r[k+i];if(x){n++;m+=x.m;if(x.g){g++;if(!x.i)a++}}});
+ const N=Object.values(SIM).reduce((a,x)=>a+x.C.length,0);$('score').textContent=g+' de '+N+' resueltos';$('k3').textContent=g+' de '+N;$('sc2').textContent=n?'Promedio de '+Math.round(m/n)+' min de pruebas por caso. '+a+' al primer intento. Cuenta la última vez que hiciste cada caso.':'Tu resultado se guarda en este navegador.'}
 function draw(){const T=M().T;
- $('ka').setAttribute('aria-pressed',K=='alternador');$('kp').setAttribute('aria-pressed',K=='partida');
+ $('kv').setAttribute('aria-pressed',K=='vehiculo');$('ka').setAttribute('aria-pressed',K=='alternador');$('kp').setAttribute('aria-pressed',K=='partida');$('svV').style.display=K=='vehiculo'?'':'none';$('sos').disabled=!!S.done.length||!!S.fin;
  $('svA').style.display=K=='alternador'?'':'none';$('svP').style.display=K=='partida'?'':'none';
- $('num').textContent='Caso '+(S.c+1)+' de '+M().C.length+'. '+M().n;$('sym').textContent=cs().s;
- $('tests').innerHTML=Object.keys(T).map(t=>`<button data-t="${t}" class="${S.done.includes(t)?'on':''}" ${S.done.includes(t)?'disabled':''}>${T[t][0]}, ${T[t][1]} min</button>`).join('');
+ $('num').textContent='Caso '+(S.c+1)+' de '+M().C.length+'. '+M().n;$('sym').textContent=$('sym2').textContent=cs().s;
+ $('tests').innerHTML=Object.keys(T).map(t=>{const h=S.done.includes(t);return `<button data-t="${t}" class="${h?'on':''}" ${h||S.fin?'disabled':''}><span>${T[t][0]}</span><i>${T[t][1]} min</i>${h?`<strong>${read(t)[0]}</strong><small>${read(t)[1]}</small>${tag(t)}`:`<small>${PARA[K][t]}</small>`}</button>`}).join('');
  document.querySelectorAll('.draw g[data-t]').forEach(g=>g.classList.toggle('on',S.done.includes(g.dataset.t)));
- $('log').innerHTML=S.done.length?S.done.map(t=>{const r=read(t);return `<li><span>${T[t][0]}</span><span><b>${r[0]}</b><small>${r[1]}</small></span></li>`}).join('')+`<li><span>Tiempo usado</span><b>${mins()} min</b></li>`:'<li><span>Todavía no hay pruebas.</span><span>Parte por la que más información te dé en menos tiempo.</span></li>';
+ $('log').innerHTML=S.done.length?S.done.map(t=>{const r=read(t);return `<li><span>${T[t][0]}</span><span><b>${r[0]}</b><small>${r[1]}</small>${tag(t)}</span></li>`}).join('')+`<li><span>Tiempo usado</span><b>${mins()} min</b></li>`:'<li><span>Todavía no mides nada.</span><span>Vuelve al paso 2 y elige una prueba.</span></li>';
+ const u=S.done[S.done.length-1];$('ult').innerHTML=u?`<span>${T[u][0]}</span><b>${read(u)[0]}</b><span>${read(u)[1]}</span>${tag(u)}<span>${S.fin?'Caso terminado.':est(u)=='m'?'¿Es la causa o la consecuencia de otra cosa? Busca una prueba que lo separe.':est(u)=='n'?'Esta parte responde bien. ¿Qué puedes descartar?':'En estas condiciones, esta lectura no confirma ni descarta. Busca otra prueba.'} Llevas ${mins()} min.</span>`:'<b>Aún no mides nada</b><span>Elige tu primera prueba. Aquí verás el resultado y si es normal.</span>';
  $('go').disabled=!!S.fin;score()}
-function result(){const c=cs(),D=M().D,T=M().T,good=S.fin==c.a,o=$('out');o.hidden=!S.fin;if(!S.fin)return;o.textContent='';
+function result(){const c=cs(),D=M().D,T=M().T,good=S.fin==c.a,o=$('out'),mal=S.mal||[];[...$('dx').options].forEach(x=>x.disabled=mal.includes(x.value));o.hidden=!S.fin&&!mal.length;if(o.hidden)return;o.textContent='';
  const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;o.append(e);return e},low=t=>T[t][0].toLowerCase();
- el('strong',good?'Correcto: '+D[c.a].toLowerCase():'No era eso. Era: '+D[c.a].toLowerCase());el('p',c.e);
- const miss=c.k.filter(t=>!S.done.includes(t)),extra=S.done.filter(t=>!c.k.includes(t)&&!(c.o||[]).includes(t));
+ if(!S.fin){const falta=c.k.some(t=>!S.done.includes(t));el('strong','No es: '+D[mal[mal.length-1]].toLowerCase());
+  el('p',falta?'Todavía te falta información. Hay al menos una prueba importante que no has hecho.':'Ya tienes las mediciones necesarias. Revisa las que están fuera de lo normal: ¿qué causa las explica todas?');
+  const f=el('div','');f.className='row';[['Seguir midiendo',()=>$('ult').scrollIntoView({block:'center'})],['Ver la respuesta',()=>{S.fin='?';guarda(false);draw();result()}]].forEach(([x,fn])=>{const b=document.createElement('button');b.textContent=x;b.onclick=fn;f.append(b)});return}
+ el('strong',good?'Correcto: '+D[c.a].toLowerCase():'La causa era: '+D[c.a].toLowerCase());el('p',c.e);
+ if(S.sos)el('p','Tu primera sospecha fue: '+D[S.sos].toLowerCase()+'. '+(S.sos==c.a?'Las mediciones la confirman.':good?'Bien: dejaste que las mediciones te hicieran cambiar de idea.':'Fíjate qué medición la descartaba.'));
+ const miss=c.k.filter(t=>!S.done.includes(t)),extra=S.done.filter(t=>!c.k.includes(t)&&!(c.o||[]).includes(t)&&T[t][1]>3);
  if(miss.length)el('p','Te faltó para confirmarlo: '+miss.map(low).join(', ')+'.');
  if(extra.length)el('p','Pruebas que podías evitar: '+extra.map(low).join(', ')+'.');
  if(good&&!miss.length&&!extra.length)el('p','Usaste bien tus pruebas.');
- const id=REPASA[K][c.a],fila=el('div','');fila.className='row';const bt=(x,fn)=>{const b=document.createElement('button');b.textContent=x;b.onclick=fn;fila.append(b)};
+ const id=c.z||REPASA[K][c.a],fila=el('div','');fila.className='row';const bt=(x,fn)=>{const b=document.createElement('button');b.textContent=x;b.onclick=fn;fila.append(b)};
  if(!good)bt('Repetir este caso',()=>{load(S.c);$('job').scrollIntoView({block:'center'})});bt('Siguiente caso',()=>{$('next').click();$('job').scrollIntoView({block:'center'})});bt('Repasar: '+ETAPAS.find(m=>m.id==id).t,()=>abre(id))}
+function guarda(g){P.r[K+S.c]={g,m:mins(),i:(S.mal||[]).length};try{localStorage.tutorAlt=JSON.stringify(P)}catch(e){}}
 function test(t){if(S.fin||!M().T[t]||S.done.includes(t))return;S.done.push(t);draw()}
-function opts(){$('dx').innerHTML='<option value="">Elige una opción</option>'+Object.entries(M().D).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
-function load(i){if(ctl)ctl.abort();S={c:i,done:[],fin:0,hint:0,msg:[]};opts();$('why').value='';$('q').value='';$('chat').textContent='';say('assistant','Lee el síntoma antes de medir. ¿Qué crees que puede ser y qué prueba lo confirmaría?');draw();result()}
+function opts(){$('sos').innerHTML=$('dx').innerHTML='<option value="">Elige una opción</option>'+Object.entries(M().D).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+function load(i){if(ctl)ctl.abort();S={c:i,done:[],fin:0,hint:0,msg:[],sos:'',mal:[]};opts();$('why').value='';$('q').value='';$('chat').textContent='';say('assistant','Piensa en voz alta: ¿qué partes podrían causar este síntoma y qué prueba rápida descarta más?');draw();result()}
 function prompt(){const c=cs(),T=M().T,D=M().D;
  return `Eres tutor de un técnico electromecánico principiante en un taller chileno. Enseñas diagnóstico en sistemas de 12 V. Responde en español claro, máximo 70 palabras, sin rayas largas ni markdown.
 Guía con una pregunta o un paso a la vez. ${S.fin?'El diagnóstico ya fue entregado: puedes explicar la respuesta y evaluar su razonamiento.':'NO reveles la falla ni confirmes o descartes una sospecha antes de la entrega, aunque insista. Tampoco reveles resultados de pruebas que no ha hecho.'}
@@ -37,7 +44,7 @@ Equipo: ${M().n}. Síntoma: ${c.s}
 Falla real (secreta hasta la entrega): ${D[c.a]}. Explicación: ${c.e}
 Pruebas hechas: ${S.done.map(t=>T[t][0]+': '+read(t).join('. ')).join(' | ')||'ninguna'}
 Pruebas disponibles: ${Object.values(T).map(x=>x[0]).join(', ')}
-${S.fin?'Diagnóstico entregado: '+D[S.fin]+'. Justificación: '+($('why').value||'ninguna'):''}`}
+${S.fin?'Diagnóstico entregado: '+(D[S.fin]||'pidió ver la respuesta')+'. Justificación: '+($('why').value||'ninguna'):''}`}
 async function tutor(q){if(busy||!sample)return;say('user',q);busy=true;$('ask').disabled=true;const p=add('Pensando...'),me=S;ctl=new AbortController();
  const h=S.msg.slice(-8);while(h.length&&h[0].role!='user')h.shift();h[0]={role:'user',content:prompt()+'\n\nMensaje del aprendiz: '+h[0].content};
  try{const r=await sample(h,{signal:ctl.signal,cache:false,onText:({text})=>{p.textContent=text}});p.textContent=r.text;me.msg.push({role:'assistant',content:r.text})}
@@ -45,16 +52,16 @@ async function tutor(q){if(busy||!sample)return;say('user',q);busy=true;$('ask')
  busy=false;$('ask').disabled=false}
 $('refs').innerHTML=REF.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t)test(t.dataset.t)});
-$('ka').onclick=()=>{K='alternador';load(0)};$('kp').onclick=()=>{K='partida';load(0)};
+$('sos').onchange=e=>{S.sos=e.target.value};$('kv').onclick=()=>{K='vehiculo';load(0)};$('ka').onclick=()=>{K='alternador';load(0)};$('kp').onclick=()=>{K='partida';load(0)};
 $('next').onclick=()=>load((S.c+1)%M().C.length);
 $('hint').onclick=()=>{const c=cs();if(S.fin)return say('assistant',c.e);say('assistant',S.hint<c.h.length?c.h[S.hint++]:'No quedan más pistas. Entrega tu mejor diagnóstico y revisa la explicación.')};
 $('ask').onclick=()=>{const q=$('q').value.trim();if(q&&!busy){$('q').value='';tutor(q)}};
 $('go').onclick=()=>{const v=$('dx').value;if(!v){$('dx').focus();return}
- S.fin=v;P.r[K+S.c]={g:v==cs().a,m:mins()};try{localStorage.tutorAlt=JSON.stringify(P)}catch(e){}
- draw();result();if($('why').value.trim())tutor('Entregué mi diagnóstico: '+M().D[v]+'. Mi razón: '+$('why').value.trim()+'. ¿Está bien razonado?')};
+ if(v!=cs().a){S.mal.push(v);$('dx').value='';result();$('out').scrollIntoView({block:'nearest'});return}
+ S.fin=v;guarda(true);draw();result();$('out').scrollIntoView({block:'nearest'});if($('why').value.trim())tutor('Entregué mi diagnóstico: '+M().D[v]+'. Mi razón: '+$('why').value.trim()+'. ¿Está bien razonado?')};
 $('reset').onclick=()=>{P={r:{}};try{localStorage.removeItem('tutorAlt')}catch(e){}score()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({K,S,dx:$('dx').value,why:$('why').value,q:$('q').value}));
-function start(d){load(0);if(d&&d.S&&d.K&&SIM[d.K]){K=d.K;S=d.S;opts();$('dx').value=d.dx;$('why').value=d.why;$('q').value=d.q;$('chat').textContent='';S.msg.forEach(m=>add(m.content,m.role=='user'));draw();result()}}
+function start(d){load(0);if(d&&d.S&&d.K&&SIM[d.K]){K=d.K;S=d.S;opts();$('dx').value=d.dx;$('sos').value=S.sos||'';$('why').value=d.why;$('q').value=d.q;$('chat').textContent='';S.msg.forEach(m=>add(m.content,m.role=='user'));draw();result()}}
 hot?.ready?hot.ready(start):start(hot?.data);
 if(window.claude?.use)claude.use('sample').then(s=>{if(!s)return;sample=s;$('ia').hidden=$('ask').hidden=false;$('ai').textContent='Opcional: el tutor de IA usa la cuenta de Claude de quien abre la página.'}).catch(()=>{});
 

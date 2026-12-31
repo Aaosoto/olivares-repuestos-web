@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tutor electromecánico | Olivares Repuestos</title>
-<meta name="description" content="Guía gratuita para aprender electromecánica por tu cuenta: 14 etapas, simulador con 12 casos, repaso y glosario.">
+<meta name="description" content="Guía gratuita para aprender electromecánica por tu cuenta: 14 etapas, simulador con 28 casos, repaso y glosario.">
 <link rel="canonical" href="https://www.olivaresrepuestos.cl/tutor-electromecanico/">
 <link rel="icon" href="../img/cropped-logo-borde-32x32.png">
-<meta name="claude:search" content="Guía de autoaprendizaje para técnicos electromecánicos nuevos, pensada para el celular. Tiene 14 etapas con teoría breve, videos, pasos marcables, lecturas interpretadas y preguntas; un simulador con 12 casos de diagnóstico; repaso espaciado; y una consulta con glosario y lector de mediciones. Azul marino, blanco y rojo.">
+<meta name="claude:search" content="Guía de autoaprendizaje para técnicos electromecánicos nuevos, pensada para el celular. Tiene 14 etapas con teoría breve, videos, pasos marcables, lecturas interpretadas y preguntas; un simulador con 28 casos de diagnóstico, incluidos vehículos completos; repaso espaciado; y una consulta con glosario y lector de mediciones. Azul marino, blanco y rojo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
 /* Colores y base */
@@ -67,6 +67,7 @@ input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(
 .find .ask{display:flex;gap:10px}.find .ask input{flex:1}.find .btn{white-space:nowrap}
 .job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
 #num{font-weight:600;font-size:15px;color:var(--mute)}
+.sos{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
 #sym{font-size:20px;font-weight:600;line-height:1.35;margin-top:4px}
 .facts{background:var(--blue);color:#fff}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -122,15 +123,29 @@ h3.g{font-size:24px;font-stretch:112%;font-weight:700;margin-top:44px;padding-bo
 #cp:not(:empty){display:block;margin-top:14px;font-weight:600}
 
 /* Simulador */
-.bench .lead{margin:14px 0 24px;color:var(--mute)}
 .bench svg{display:block;width:100%;height:auto;max-height:340px}
 .bench g[data-t]{cursor:pointer}.bench g[data-t]:hover .hl,.bench g.on .hl{stroke:var(--cu);stroke-width:4}
 .bench text{font:600 17px Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle}
 .draw{margin-block:24px}
-#tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-#tests button.on{background:var(--tint);border-color:var(--line);color:var(--mute)}
-.work .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
-.work h2{font-size:26px;margin-bottom:18px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0;padding:24px 0;list-style:none}
+.how b{display:block;font-size:20px;font-stretch:112%;margin-bottom:2px}
+.sub{color:var(--mute);margin:10px 0 22px}
+.case{margin-top:20px;padding:clamp(18px,3vw,28px);border:2px solid var(--deep);border-radius:6px}
+#tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+#tests button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start;align-content:start;text-align:left;padding:12px 16px;color:var(--ink)}
+#tests button:hover{background:#fff;border-color:var(--red)}
+#tests small{grid-column:1/-1;font-size:14px;font-weight:400;color:var(--mute)}
+#tests i{font-style:normal;font-weight:500;font-size:14px;color:var(--mute);white-space:nowrap}
+#tests button.on,#tests button.on:hover{border-color:var(--line)}
+#tests strong{grid-column:1/-1;font-size:18px;line-height:1.25;margin-top:4px}
+.est{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;font-weight:650;line-height:1.5;background:#dfe3ec;color:var(--ink)}
+.est.n{background:var(--blue);color:#fff}.est.m{background:var(--red);color:#fff}
+#tests .est{justify-self:start;margin-top:4px}
+#ult{background:var(--deep);color:#fff;border-radius:6px;padding:18px 22px;margin-bottom:16px;display:grid;gap:6px;justify-items:start}
+#ult b{font-size:22px;line-height:1.25}
+.work .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.work .card{background:var(--tint)}.work h3{font-size:21px;margin-bottom:12px}.work .sub{margin:0 0 16px}.work h2+.sub{margin:10px 0 22px}
+#sym2{margin-bottom:18px}#chat p{background:#fff!important;color:var(--ink)!important}
 #log{list-style:none;margin:0 0 36px;padding:0;border-top:2px solid var(--deep)}
 #log li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 #log b{font-size:18px}#log small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
@@ -166,12 +181,11 @@ html{scroll-padding-top:52px}
 .hero .in{min-height:0;padding-block:36px}
 .hero .lead{font-size:17px;margin:14px 0 22px}
 .sum{font-size:14px;line-height:1.35}.sum>div{padding:16px 12px}.sum b{font-size:19px}
-.mod,.split,.work .in{grid-template-columns:minmax(0,1fr)}
+.mod,.split,.work .cols,.how{grid-template-columns:minmax(0,1fr)}.how{gap:14px}
 }
 @media(max-width:560px){
 .find .ask{flex-direction:column}.job{grid-template-columns:minmax(0,1fr)}.read div{grid-template-columns:minmax(0,1fr)}
 .draw{overflow-x:auto;margin-inline:-16px;padding-inline:16px}.bench svg{width:760px;max-height:none}
-#tests{grid-template-columns:repeat(2,minmax(0,1fr))}#tests button{padding-inline:10px;font-size:15px}
 #log li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .quote .row button{width:100%}
 }
@@ -219,17 +233,32 @@ html{scroll-padding-top:52px}
 </div>
 
 <div id="simu" hidden>
-<section class="hero"><div class="in"><div style="max-width:820px">
-<h1>Simulador de fallas</h1>
-<p class="lead">Lee el síntoma, elige tus pruebas y entrega un diagnóstico.</p>
-<div class="card job" id="job" hidden><div><p id="num"></p><p id="sym"></p></div><button id="next">Otro equipo</button></div>
-</div></div></section>
+<section class="hero slim"><div class="in"><div><h1>Simulador de fallas</h1>
+<p class="lead">Llega un cliente con un problema. Tú decides qué medir y descubres la causa.</p></div></div></section>
+<section class="facts"><div class="in"><ol class="how"><li><b>1. Lee el caso</b>El cliente cuenta el síntoma. Anota qué sospechas.</li><li><b>2. Mide</b>Toca una prueba y verás al tiro si el resultado es normal o no.</li><li><b>3. Diagnostica</b>Elige la causa. Si no es, te avisamos y sigues probando.</li></ol></div></section>
 
-<section class="band bench"><div class="in">
-<h2>Elige qué probar</h2>
-<p class="lead">Toca una parte del dibujo o un botón. Cada prueba cuesta tiempo de banco: haz solo las que necesites.</p>
-<div class="row"><button id="ka" aria-pressed="true">Alternador</button><button id="kp" aria-pressed="false">Motor de partida</button></div>
-<div class="draw" tabindex="0" aria-label="Dibujo del equipo, desliza hacia el lado"><svg id="svA" viewBox="0 0 1000 330" role="img" aria-label="Alternador despiezado: polea, rodamientos, rotor, carbones, regulador, estator y placa de diodos">
+<section class="band"><div class="in">
+<h2>1. Lee el caso</h2>
+<p class="sub">Elige con qué practicar. En «Vehículo completo» no sabes de antemano qué parte falla.</p>
+<div class="row"><button id="kv" aria-pressed="true">Vehículo completo</button><button id="ka" aria-pressed="false">Alternador</button><button id="kp" aria-pressed="false">Motor de partida</button></div>
+<div class="case job" id="job" hidden><div><p id="num"></p><p id="sym"></p></div><button id="next">Otro caso</button>
+<div class="sos"><label for="sos">¿Qué sospechas antes de medir? (opcional, no se corrige todavía)</label><select id="sos"></select></div></div>
+</div></section>
+
+<section class="band quote bench"><div class="in">
+<h2>2. Mide</h2>
+<p class="sub">Toca una prueba en la lista o una parte del dibujo. Empieza por las rápidas y deja los desmontajes para el final.</p>
+<div class="draw" tabindex="0" aria-label="Dibujo del equipo, desliza hacia el lado"><svg id="svV" viewBox="0 0 1000 330" role="img" aria-label="Sistema eléctrico: batería, cable B+ con fusible, cables de partida, señal, motor de partida, consumos, alternador y correa">
+<g data-t="bmas"><path class="hl" d="M180 116V40H800V98" fill="none" stroke="#c4622d" stroke-width="9"/><rect class="hl" x="440" y="26" width="70" height="28" rx="5" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/><path d="M452 40h46" stroke="var(--ink)" stroke-width="3"/><text x="475" y="82">Cable B+ y fusible</text></g>
+<g data-t="caida"><path class="hl" d="M194 122H300V168H380" fill="none" stroke="#c4622d" stroke-width="12"/><path class="hl" d="M80 116V96H22V306H465V250" fill="none" stroke="var(--st2)" stroke-width="12"/><text x="280" y="290">Cables y masa</text></g>
+<g data-t="bateria"><rect class="hl" x="50" y="130" width="160" height="108" rx="8" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><rect x="66" y="114" width="28" height="18" fill="var(--ink)"/><rect x="166" y="114" width="28" height="18" fill="#c4622d"/><path d="M50 166H210" stroke="var(--ink)" stroke-width="2"/><path d="M70 149h20M170 149h20M180 139v20" stroke="var(--ink)" stroke-width="4"/><text x="130" y="265">Batería</text></g>
+<g data-t="s50"><path class="hl" d="M610 158V170H540" fill="none" stroke="var(--ink)" stroke-width="5"/><circle class="hl" cx="610" cy="142" r="18" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/><path d="M610 132v20" stroke="var(--ink)" stroke-width="4"/><text x="610" y="112">Señal (50)</text></g>
+<g data-t="bancopart"><rect class="hl" x="365" y="192" width="190" height="60" rx="12" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><rect x="555" y="206" width="38" height="32" fill="var(--st2)" stroke="var(--ink)" stroke-width="2"/><path d="M555 217h38M555 227h38" stroke="var(--ink)" stroke-width="2"/><text x="555" y="280">Motor de partida</text></g>
+<g data-t="sol"><rect class="hl" x="380" y="146" width="160" height="40" rx="8" fill="var(--st2)" stroke="var(--ink)" stroke-width="2"/><text x="460" y="172">Solenoide</text></g>
+<g data-t="fuga"><path class="hl" d="M685 44V192" fill="none" stroke="var(--ink)" stroke-width="4"/><circle class="hl" cx="685" cy="212" r="21" fill="#fff0c7" stroke="var(--ink)" stroke-width="2"/><path d="M671 198l28 28M699 198l-28 28" stroke="var(--ink)" stroke-width="3"/><text x="668" y="258">Consumos</text></g>
+<g data-t="bancoalt"><circle class="hl" cx="800" cy="168" r="70" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><circle cx="800" cy="168" r="52" fill="none" stroke="#c4622d" stroke-width="16" stroke-dasharray="11 5"/><circle cx="800" cy="168" r="38" fill="var(--st2)" stroke="var(--ink)" stroke-width="2"/><text x="790" y="265">Alternador</text></g>
+<g data-t="correa"><path class="hl" d="M808 143L930 172M789 191L902 252" fill="none" stroke="var(--ink)" stroke-width="8"/><circle cx="800" cy="168" r="25" fill="var(--ink)"/><circle cx="800" cy="168" r="9" fill="var(--st)"/><circle class="hl" cx="922" cy="214" r="43" fill="var(--st2)" stroke="var(--ink)" stroke-width="8"/><circle cx="922" cy="214" r="10" fill="var(--ink)"/><text x="922" y="290">Correa</text></g>
+</svg><svg id="svA" viewBox="0 0 1000 330" role="img" aria-label="Alternador despiezado: polea, rodamientos, rotor, carbones, regulador, estator y placa de diodos">
 <path d="M40 165H960" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 7"/>
 <g data-t="giro"><rect class="hl" x="50" y="105" width="52" height="120" rx="6" fill="var(--st2)" stroke="var(--ink)" stroke-width="2"/><path d="M63 105v120M76 105v120M89 105v120" stroke="var(--ink)" stroke-width="2"/><circle class="hl" cx="180" cy="165" r="48" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><circle cx="180" cy="165" r="22" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g fill="var(--st2)" stroke="var(--ink)"><circle cx="180" cy="130" r="9"/><circle cx="180" cy="200" r="9"/><circle cx="145" cy="165" r="9"/><circle cx="215" cy="165" r="9"/></g><text x="130" y="270">Polea y rodamientos</text></g>
 <g data-t="rotor"><rect x="262" y="156" width="190" height="18" fill="var(--st2)" stroke="var(--ink)"/><rect class="hl" x="290" y="95" width="104" height="140" rx="8" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><rect x="330" y="95" width="24" height="140" fill="#c4622d"/><path d="M290 125l58 12-58 12zM290 180l58 12-58 12zM394 110l-58 12 58 12zM394 153l-58 12 58 12zM394 196l-58 12 58 12z" fill="var(--st2)" stroke="var(--ink)"/><rect x="418" y="148" width="10" height="34" fill="#c4622d"/><rect x="434" y="148" width="10" height="34" fill="#c4622d"/><text x="350" y="270">Rotor</text></g>
@@ -245,20 +274,22 @@ html{scroll-padding-top:52px}
 <g data-t="carbones"><rect class="hl" x="390" y="152" width="270" height="92" rx="12" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><rect x="404" y="162" width="46" height="18" fill="var(--ink)"/><rect x="404" y="216" width="46" height="18" fill="var(--ink)"/><rect x="456" y="172" width="150" height="52" fill="#c4622d"/><path d="M476 172v52M500 172v52M524 172v52M548 172v52M572 172v52" stroke="var(--ink)"/><text x="470" y="270">Carbones</text></g>
 <g data-t="bendix"><rect x="660" y="190" width="170" height="16" fill="var(--st2)" stroke="var(--ink)"/><rect class="hl" x="690" y="160" width="56" height="76" rx="6" fill="var(--st2)" stroke="var(--ink)" stroke-width="2"/><rect x="746" y="172" width="50" height="52" fill="var(--st)" stroke="var(--ink)" stroke-width="2"/><path d="M746 184h50M746 198h50M746 212h50" stroke="var(--ink)" stroke-width="2"/><path d="M680 116L710 160" stroke="var(--ink)" stroke-width="8"/><path d="M850 40a260 260 0 0 1 0 250" fill="none" stroke="var(--st2)" stroke-width="26" stroke-dasharray="12 6"/><text x="740" y="270">Bendix</text><text x="930" y="172">Volante</text></g>
 </svg></div>
+<div id="ult" role="status"></div>
 <div id="tests"></div>
 </div></section>
 
-<section class="band quote work"><div class="in">
-<div class="card"><h2>Mediciones</h2><ul id="log"></ul>
-<h2>Tu diagnóstico</h2>
-<div class="f"><div><label for="dx">¿Qué tiene el equipo?</label><select id="dx"></select></div>
-<div><label for="why">¿Qué medición te lo confirma?</label><textarea id="why" rows="2"></textarea></div>
-<button class="main" id="go">Entregar diagnóstico</button></div>
+<section class="band work" id="paso3"><div class="in">
+<h2>3. Diagnostica</h2>
+<p class="sub">Compara lo que mediste. Una lectura fuera de lo normal puede ser la causa o solo una consecuencia.</p>
+<div class="cols"><div class="card"><h3>Lo que mediste</h3><p id="sym2" class="stop"></p><ul id="log"></ul>
+<div class="f"><div><label for="dx">¿Cuál es la causa?</label><select id="dx"></select></div>
+<div><label for="why">¿Qué medición te lo confirma? (opcional)</label><textarea id="why" rows="2"></textarea></div>
+<button class="main" id="go">Comprobar diagnóstico</button></div>
 <div id="out" role="status" hidden></div></div>
-<div class="card"><h2>Pistas</h2><div id="chat" aria-live="polite"></div>
+<div class="card"><h3>¿Te trabaste?</h3><p class="sub">Pide una pista. No te da la respuesta.</p><div id="chat" aria-live="polite"></div>
 <div class="f"><div id="ia" hidden><label for="q">Pregúntale al tutor</label><textarea id="q" rows="2" placeholder="Ej.: ¿qué significa que el rotor marque OL?"></textarea></div>
 <div class="row"><button class="main" id="ask" hidden>Preguntar</button><button id="hint">Dame una pista</button></div>
-<p id="ai" class="note"></p></div></div>
+<p id="ai" class="note"></p></div></div></div>
 </div></section>
 
 <section class="band places"><div class="in split">
@@ -289,4 +320,5 @@ html{scroll-padding-top:52px}
 
 <script src="datos.js"></script>
 <script src="guia.js"></script>
+<script src="casos.js"></script>
 <script src="app.js"></script></body></html>

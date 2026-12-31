@@ -4,7 +4,7 @@ Guía de autoaprendizaje para técnicos nuevos. No requiere instalación ni comp
 
 ## Secciones
 - **Ruta**: 14 etapas. Cada una sigue el orden entiende, mira, practica, interpreta y comprueba.
-- **Simulador**: 12 casos de diagnóstico, con pistas y la etapa que conviene repasar.
+- **Simulador**: 28 casos con pistas y la etapa que conviene repasar: 14 de vehículo completo, 7 de alternador y 7 de motor de partida.
 - **Repaso**: preguntas que vuelven a 1, 3, 7, 14 y 30 días según los aciertos.
 - **Consulta**: interpreta una lectura del multímetro y busca términos en el glosario.
 
@@ -12,6 +12,7 @@ Guía de autoaprendizaje para técnicos nuevos. No requiere instalación ni comp
 - `index.html`: estructura, estilos y dibujos.
 - `datos.js`: etapas, videos, pasos, preguntas, valores y casos.
 - `guia.js`: teoría, objetivos, lecturas, preguntas extra, glosario e intérprete de mediciones.
+- `casos.js`: casos de vehículo completo. El formato está explicado al inicio.
 - `app.js`: funcionamiento.
 
 ## Editar una etapa en datos.js
