@@ -1,10 +1,10 @@
 {
-  // Publicación en Cloudflare. La base de datos (DB) se crea sola la primera vez.
+  // Publicación en Cloudflare. Las tablas de la base de datos se crean solas la primera vez.
   "name": "olivares-repuestos-web",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": ".", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "olivares-agenda", "database_id": "7c1a0926-ea46-4365-9611-9d6d0e712899" }],
   "triggers": { "crons": ["0 9 * * *"] }, // borra a diario los datos antiguos
   "observability": { "enabled": true }
 }
