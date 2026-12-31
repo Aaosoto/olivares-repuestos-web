@@ -52,12 +52,12 @@ function drawCatalog() {
   $('cats').innerHTML = ['', ...new Set(hits.map(p => p.t))].map(c =>
     `<button data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c) || 'Todos'} <small>${c ? hits.filter(p => p.t === c).length : hits.length}</small></button>`).join('');
   $('products').innerHTML = list.slice(0, shown).map(p => {
-    const on = picked.has(p.label);
     return `<li>${p.i ? `<img src="${IMG}productos/${esc(p.i)}" alt="${esc(p.name)} ${esc(p.f)}" loading="lazy" width="480" height="480">` : '<div class="nophoto">Foto a pedido</div>'}
       <h4>${esc(p.name)}</h4><p class="ref">${esc(p.f)}</p><p class="desc">${esc(p.d)}</p>${p.d.length > 90 ? '<button class="full" aria-expanded="false">Ver detalle</button>' : ''}
       <p class="price">${p.p ? '$' + p.p.toLocaleString('es-CL') : 'Consultar precio'}<small>${p.s ? 'Disponible' : 'Consultar stock'}</small></p>
-      <button class="add" data-part="${esc(p.label)}" aria-pressed="${on}" aria-label="${esc(p.label)} en la cotización">${on ? 'Agregado' : 'Agregar'}</button></li>`;
+      <button class="add" data-part="${esc(p.label)}"></button></li>`;
   }).join('');
+  mark();
   $('more').hidden = list.length <= shown;
   $('more').textContent = `Ver más (${list.length - shown})`;
   return hits.length;
@@ -75,33 +75,42 @@ function drawGrid() {
   $('grid').innerHTML = Object.entries(CATS).map(([cat, c]) => {
     const rows = found.filter(p => p.cat === cat);
     return rows.length ? `<article><img src="${IMG + c.img}" alt="" loading="lazy" width="1000" height="1000"><h3>${cat}</h3><ul>${rows.map(p => {
-      const on = picked.has(p.name);
-      return `<li><span><b>${p.name}</b><small>${p.desc}</small></span><button data-part="${p.name}" aria-pressed="${on}" aria-label="${p.name} en la cotización">${on ? 'Agregado' : 'Agregar'}</button></li>`;
+      return `<li><span><b>${p.name}</b><small>${p.desc}</small></span><button data-part="${p.name}"></button></li>`;
     }).join('')}</ul></article>` : '';
   }).join('') || '<div class="none"><h3>No aparece en la lista, pero puede que lo tengamos</h3><p><a class="link" href="#cotizar" id="ask">Preguntar por este repuesto</a></p></div>';
+  mark();
 }
 
 function drawList() {
   $('list').innerHTML = [...picked].map(n => `<li>${esc(n)}<button data-del="${esc(n)}" aria-label="Quitar ${esc(n)}">Quitar</button></li>`).join('')
-    || '<li>Aún no agregas repuestos. También puedes describirlos en el comentario.</li>';
+    || '<li>Aún no eliges un repuesto. También puedes describirlo en el comentario.</li>';
+  $('again').textContent = picked.size ? 'Agregar otro repuesto' : 'Ver repuestos';
   $('note').setCustomValidity('');
   $('bar').hidden = !picked.size || quoteVisible;
   $('bar').textContent = `Ver cotización (${picked.size})`;
 }
 
-function toggle(name) {
-  picked.has(name) ? picked.delete(name) : picked.add(name);
+// Pone al día los botones del listado y del catálogo sin volver a dibujarlos.
+function mark() {
   document.querySelectorAll('[data-part]').forEach(b => {
-    const on = picked.has(b.dataset.part);
-    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Agregado' : 'Agregar';
+    const n = b.dataset.part, on = picked.has(n);
+    b.classList.toggle('on', on);
+    b.textContent = on ? 'Anotado' : 'Cotizar';
+    b.setAttribute('aria-label', on ? `Ver ${n} en tu cotización` : `Cotizar ${n}`);
   });
-  drawList();
+}
+// Anota el repuesto y lleva a la cotización. En pantallas angostas, directo a la lista.
+function quotePart(name) {
+  picked.add(name);
+  mark(); drawList();
+  $(matchMedia('(max-width:960px)').matches ? 'mine' : 'cotizar').scrollIntoView();
+  $('mine').focus({ preventScroll: true });
 }
 
 function search(text) { query = text; cat = ''; shown = PAGE; drawGrid(); }
 $('clear').onclick = () => { $('q').value = ''; search(''); };
 $('grid').onclick = e => {
-  if (e.target.dataset.part) toggle(e.target.dataset.part);
+  if (e.target.dataset.part) quotePart(e.target.dataset.part);
   if (e.target.id === 'ask') $('note').value = query;
 };
 $('cats').onclick = e => {
@@ -109,14 +118,16 @@ $('cats').onclick = e => {
   if (b) { cat = b.dataset.cat; shown = PAGE; drawCatalog(); [...$('cats').children].find(x => x.dataset.cat === cat).focus(); }
 };
 $('products').onclick = e => {
-  if (e.target.dataset.part) toggle(e.target.dataset.part);
+  if (e.target.dataset.part) quotePart(e.target.dataset.part);
   if (e.target.className === 'full') {
     const open = e.target.previousElementSibling.classList.toggle('open');
     e.target.setAttribute('aria-expanded', open); e.target.textContent = open ? 'Ver menos' : 'Ver detalle';
   }
 };
 $('more').onclick = () => { const i = shown; shown += PAGE; drawCatalog(); $('products').children[i].querySelector('button').focus({ preventScroll: true }); };
-$('list').onclick = e => { if (e.target.dataset.del) toggle(e.target.dataset.del); };
+$('list').onclick = e => {
+  if (picked.delete(e.target.dataset.del)) { mark(); drawList(); $('mine').focus({ preventScroll: true }); }
+};
 $('find').onsubmit = e => {
   e.preventDefault();
   search($('q').value.trim());
@@ -126,7 +137,7 @@ $('find').onsubmit = e => {
 $('quote').onsubmit = e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
-  $('note').setCustomValidity(picked.size || v('note') || v('part') ? '' : 'Agrega un repuesto a tu lista o descríbelo aquí.');
+  $('note').setCustomValidity(picked.size || v('note') || v('part') ? '' : 'Elige un repuesto, escribe el número de la pieza o descríbelo aquí.');
   if (!$('quote').reportValidity()) return;
   const lines = ['Hola, quiero cotizar repuestos.', '',
     ...[...picked].map(n => `- ${n}`), v('note') && `Comentario: ${v('note')}`, '',

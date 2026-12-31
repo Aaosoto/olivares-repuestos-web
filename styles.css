@@ -55,7 +55,7 @@ textarea{resize:vertical}::placeholder{color:#69728a;opacity:1}
 .grid li:last-child{border:0;padding-bottom:0}
 .grid b,.grid small{display:block}.grid small{color:var(--soft);font-size:14px;line-height:1.35}
 .grid button{flex:none;min-height:44px;width:98px;border:1.5px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font:650 15px Archivo,Arial,sans-serif;cursor:pointer}
-.grid button:hover{background:var(--tint)}.grid [aria-pressed=true],.grid [aria-pressed=true]:hover{background:var(--blue);color:#fff}
+.grid button:hover{background:var(--tint)}.grid .on,.grid .on:hover{background:var(--blue);color:#fff}
 .none{grid-column:1/-1;padding:32px 24px;background:var(--tint);border-radius:6px}
 
 .catalog{margin-top:clamp(36px,5vw,56px)}.grid[hidden]+.catalog{margin-top:0}
@@ -73,7 +73,7 @@ textarea{resize:vertical}::placeholder{color:#69728a;opacity:1}
 .full{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:var(--blue);font:600 15px Archivo,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .price{margin-top:auto;padding-top:12px;font-size:19px;font-weight:700}.price small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .add{margin-top:12px;min-height:44px;border:1.5px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font:650 15px Archivo,Arial,sans-serif;cursor:pointer}
-.add:hover{background:var(--tint)}.add[aria-pressed=true]{background:var(--blue);color:#fff}
+.add:hover{background:var(--tint)}.add.on,.add.on:hover{background:var(--blue);color:#fff}
 .more{margin:24px auto 0;display:flex;border:1.5px solid var(--deep);background:#fff;color:var(--deep)}
 
 #numero{padding-top:0;scroll-margin-top:32px}
@@ -91,6 +91,7 @@ textarea{resize:vertical}::placeholder{color:#69728a;opacity:1}
 #list{list-style:none;padding:0;margin-top:10px;border-top:1.5px solid var(--deep)}
 #list li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #c5ccdd}
 #list button{min-height:44px;border:0;background:none;color:var(--soft);font:15px Archivo,Arial,sans-serif;text-decoration:underline;cursor:pointer}
+#mine{outline:0;scroll-margin-top:24px}
 .need{background:#fff;border-radius:6px;padding:20px 22px;margin-bottom:32px}
 .need ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
 .need li{padding-left:28px;position:relative}
