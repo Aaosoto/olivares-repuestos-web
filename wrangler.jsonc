@@ -1,0 +1,10 @@
+{
+  // Publicación en Cloudflare. La base de datos (DB) se crea sola la primera vez.
+  "name": "olivares-repuestos-web",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB" }],
+  "triggers": { "crons": ["0 9 * * *"] }, // borra a diario los datos antiguos
+  "observability": { "enabled": true }
+}

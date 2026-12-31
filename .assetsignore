@@ -1,0 +1,8 @@
+.*
+*.md
+/worker
+/wrangler.jsonc
+/vercel.json
+/node_modules
+/package.json
+/package-lock.json

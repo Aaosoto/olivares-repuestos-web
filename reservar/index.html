@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservar hora | Olivares Repuestos</title>
+<meta name="description" content="Reserva hora para cambio de aceite, alternador y partida, mantención o scanner en Olivares Repuestos, Coquimbo y La Serena.">
+<meta name="theme-color" content="#14265c">
+<link rel="canonical" href="https://www.olivaresrepuestos.cl/reservar/">
+<link rel="icon" href="../img/cropped-logo-borde-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="reservar.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../img/LogoOlivares1.png" alt="Olivares Repuestos, inicio" width="1900" height="480"></a>
+  <a class="volver" href="../">Volver a la página</a>
+</div></header>
+
+<main class="wrap reserva">
+  <h1>Reserva tu hora</h1>
+  <p class="intro">Recibimos los vehículos de lunes a viernes, antes de las 12:00. Agendamos un vehículo por día y procuramos entregarlo el mismo día. Si hay que esperar un repuesto, te avisamos.</p>
+
+  <p class="intro sin">¿No encuentras un día? También recibimos vehículos sin hora si hay espacio. <a href="https://wa.me/56996425528?text=Hola%2C%20%C2%BFtienen%20espacio%20para%20recibir%20mi%20veh%C3%ADculo%3F">Pregunta por WhatsApp</a>.</p>
+
+  <form id="form">
+    <fieldset><legend>Sucursal</legend><div id="sucursales" class="opciones"></div></fieldset>
+    <fieldset><legend>Servicio</legend><div id="servicios" class="opciones"></div></fieldset>
+    <fieldset id="paso-dia" disabled><legend>Día</legend><div id="dias" class="opciones dias"><p>Elige primero la sucursal.</p></div></fieldset>
+    <fieldset id="paso-hora" disabled><legend>Hora de llegada</legend><div id="horas" class="opciones"><p>Elige primero el día.</p></div></fieldset>
+    <fieldset><legend>Tus datos</legend>
+      <div class="datos">
+        <p><label for="nombre">Nombre</label><input id="nombre" name="nombre" required minlength="2" maxlength="60" autocomplete="name"></p>
+        <p><label for="fono">Celular con WhatsApp</label><input id="fono" name="fono" required type="tel" maxlength="16" autocomplete="tel" placeholder="9 1234 5678"></p>
+        <p><label for="vehiculo">Vehículo</label><input id="vehiculo" name="vehiculo" required minlength="2" maxlength="60" placeholder="Ej.: Hyundai H1 2015 diésel"></p>
+        <p><label for="patente">Patente (opcional)</label><input id="patente" name="patente" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Ej.: BBCL12"></p>
+        <p class="ancho"><label for="comentario">Comentario (opcional)</label><textarea id="comentario" name="comentario" rows="2" maxlength="200" placeholder="Ej.: no carga la batería"></textarea></p>
+        <p class="oculto" aria-hidden="true"><label for="web">No llenar</label><input id="web" name="web" tabindex="-1" autocomplete="off"></p>
+      </div>
+    </fieldset>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="enviar" class="btn red">Reservar hora</button>
+    <small>Usamos estos datos solo para tu reserva. Se borran de internet 7 días después de tu hora.</small>
+  </form>
+
+  <section id="lista" class="lista" tabindex="-1" hidden>
+    <h2>Tu hora quedó reservada</h2>
+    <dl id="resumen"></dl>
+    <p>Te escribiremos por WhatsApp para confirmarla. Si no puedes venir, avísanos por el mismo medio.</p>
+    <a id="avisar" class="btn red">Escribir por WhatsApp</a>
+  </section>
+</main>
+<script src="reservar.js"></script>
+</body>
+</html>
