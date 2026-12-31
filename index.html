@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olivares Repuestos | Alternadores y motores de partida en Coquimbo y La Serena</title>
+<meta name="description" content="Repuestos y reparación de alternadores y motores de partida, lubricentro y mantención en Coquimbo y La Serena. Cotiza por WhatsApp.">
+<meta name="theme-color" content="#14265c">
+<meta property="og:title" content="Olivares Repuestos">
+<meta property="og:description" content="Especialistas en electromecánica. Repuestos, reparación y lubricentro en Coquimbo y La Serena.">
+<meta property="og:image" content="https://olivaresrepuestos.cl/img/Repuestos-Olivares.jpg">
+<link rel="canonical" href="https://olivaresrepuestos.cl/">
+<link rel="icon" href="img/cropped-logo-borde-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"AutoRepair","name":"Olivares Repuestos Coquimbo","url":"https://olivaresrepuestos.cl/","telephone":"+56974954942","email":"info@olivaresrepuestos.cl","address":{"@type":"PostalAddress","streetAddress":"Av. Baquedano 1041","addressLocality":"Coquimbo","addressCountry":"CL"},"openingHours":"Mo-Fr 09:00-18:00"},
+{"@type":"AutoRepair","name":"Olivares Repuestos La Serena","url":"https://olivaresrepuestos.cl/","telephone":"+56996495518","email":"ventas.serena@olivaresrepuestos.cl","address":{"@type":"PostalAddress","streetAddress":"Av. Francisco de Aguirre 0135","addressLocality":"La Serena","addressCountry":"CL"},"openingHours":"Mo-Fr 09:00-18:00"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="top"><div class="wrap">
+  <span>Lunes a viernes: Coquimbo y La Serena, 9:00–18:00</span>
+  <nav aria-label="Accesos rápidos"><a href="#sucursales">Sucursales</a><a href="https://www.instagram.com/olivaresrepuestos/">Instagram</a><a href="https://www.facebook.com/repuestosolivares/">Facebook</a></nav>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#main"><img src="img/LogoOlivares1.png" alt="Olivares Repuestos, inicio" width="1900" height="480"></a>
+  <button id="menu" class="menu" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Principal">
+    <a href="#repuestos">Repuestos</a><a href="#servicios">Servicios</a><a href="#sucursales">Sucursales</a>
+    <a class="btn red" href="#cotizar">Cotizar repuestos</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Especialistas en alternadores y motores de partida</h1>
+    <p>Vendemos el repuesto, reparamos la pieza y la probamos en banco. En Coquimbo y La Serena.</p>
+    <form id="find" class="find" role="search">
+      <label for="q">¿Qué repuesto buscas?</label>
+      <div><input id="q" type="search" placeholder="Ej.: regulador, bendix, 10W-40" autocomplete="off"><button class="btn red">Buscar</button></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="facts" aria-label="Por qué Olivares"><div class="wrap">
+  <p><b>30 días</b> de garantía en reparaciones</p>
+  <p><b>Banco de pruebas</b> para alternadores y partidas</p>
+  <p><b>2 sucursales</b> en Coquimbo y La Serena</p>
+</div></section>
+
+<section id="repuestos" class="band"><div class="wrap">
+  <div class="head"><h2>Repuestos</h2><p>Agrega lo que necesitas y envíanos la lista por WhatsApp. Te confirmamos precio y disponibilidad para tu vehículo.</p></div>
+  <p id="count" class="count" hidden><span id="result" role="status"></span> <button id="clear">Ver todos</button></p>
+  <div id="grid" class="grid"></div>
+</div></section>
+
+<section id="cotizar" class="quote band"><div class="wrap">
+  <div>
+    <h2>Cotiza en un solo mensaje</h2>
+    <p>Mientras más datos nos des del vehículo, más rápido encontramos la pieza correcta.</p>
+    <h3>Tu lista</h3>
+    <ul id="list"></ul>
+  </div>
+  <form id="quote">
+    <div class="two">
+      <p><label for="brand">Marca y modelo</label><input id="brand" required placeholder="Ej.: Toyota Hilux"></p>
+      <p><label for="year">Año</label><input id="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" title="Año de cuatro cifras, por ejemplo 2015" placeholder="Ej.: 2015"></p>
+      <p><label for="engine">Motor</label><input id="engine" placeholder="Ej.: 2.5 diésel"></p>
+      <p><label for="branch">Sucursal</label><select id="branch"><option>Coquimbo</option><option>La Serena</option></select></p>
+    </div>
+    <p><label for="note">Otro repuesto o comentario</label><textarea id="note" rows="3" placeholder="Código de la pieza, síntoma o repuesto que no viste en la lista"></textarea></p>
+    <button class="btn red">Abrir en WhatsApp</button>
+    <small>Se abre WhatsApp con el mensaje escrito. Tú lo revisas y lo envías.</small>
+  </form>
+</div></section>
+
+<section id="servicios" class="band"><div class="wrap">
+  <div class="head"><h2>Servicio de taller</h2><p>Si prefieres que lo hagamos nosotros, trae tu vehículo o la pieza.</p></div>
+  <div class="services">
+    <article class="main"><img src="img/2.jpg" alt="Mecánico trabajando en el motor de un vehículo" loading="lazy" width="1080" height="1080">
+      <div><h3>Reparación de alternadores y motores de partida</h3><p>Especialistas y bancos de pruebas a tu servicio, con 30 días de garantía.</p><a class="link" data-wa="Hola, necesito reparar un alternador o motor de partida.">Consultar reparación</a></div></article>
+    <article><img src="img/3.jpg" alt="Aceite de motor durante un cambio de aceite" loading="lazy" width="1080" height="1080">
+      <div><h3>Lubricentro</h3><p>Cambio de aceite y filtro, rápido, para que sigas con tu día.</p><a class="link" href="https://calendly.com/aaosoto01/cambio-de-aceite">Reservar hora</a></div></article>
+    <article class="plain"><div><h3>Mantención</h3><ul><li>Frenos</li><li>Amortiguadores</li><li>Sistema eléctrico</li><li>Scanner</li></ul><a class="link" data-wa="Hola, quiero consultar por una mantención.">Consultar mantención</a></div></article>
+  </div>
+</div></section>
+
+<section id="sucursales" class="places band"><div class="wrap">
+  <img src="img/Repuestos-Olivares.jpg" alt="Fachada azul de Olivares Repuestos en Av. Baquedano 1041, Coquimbo" loading="lazy" width="960" height="720">
+  <div>
+    <h2>Visítanos</h2>
+    <article><h3>Coquimbo</h3><p>Av. Baquedano 1041<br>Lunes a viernes, 9:00 a 18:00</p>
+      <p><a href="tel:+56974954942">+56 9 7495 4942</a><br><a href="mailto:info@olivaresrepuestos.cl">info@olivaresrepuestos.cl</a></p>
+      <p class="acts"><a class="btn line" href="https://goo.gl/maps/vmnoYkn4sgwVDxFy9">Cómo llegar</a><a class="btn line" href="https://wa.me/56974954942">WhatsApp</a></p></article>
+    <article><h3>La Serena</h3><p>Av. Francisco de Aguirre 0135<br>Lunes a viernes, 9:00 a 18:00</p>
+      <p><a href="tel:+56996495518">+56 9 9649 5518</a><br><a href="mailto:ventas.serena@olivaresrepuestos.cl">ventas.serena@olivaresrepuestos.cl</a></p>
+      <p class="acts"><a class="btn line" href="https://goo.gl/maps/iWhY5nuwX27zkVnG8">Cómo llegar</a><a class="btn line" href="https://wa.me/56996495518">WhatsApp</a></p></article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Olivares Repuestos</b><br>Especialistas en electromecánica</p>
+  <nav aria-label="Pie de página"><a href="#repuestos">Repuestos</a><a href="#cotizar">Cotizar</a><a href="#servicios">Servicios</a><a href="#sucursales">Sucursales</a></nav>
+  <p>© <span id="yr">2026</span> Olivares Repuestos</p>
+</div></footer>
+
+<a id="bar" class="bar" href="#cotizar" hidden></a>
+<script src="app.js"></script>
+</body>
+</html>
