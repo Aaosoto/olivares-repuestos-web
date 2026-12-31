@@ -77,6 +77,13 @@ textarea{resize:vertical}::placeholder{color:#69728a;opacity:1}
 .services ul{list-style:none;padding:0;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
 .link{display:inline-block;margin-top:10px;font-weight:650;line-height:44px;color:var(--red)}.plain .link{color:#fff}
 
+.learn{background:var(--blue);color:#fff}
+.learn .head{margin-bottom:0}.learn .head p{color:#dfe5f5}
+.learn img{width:100%;margin-block:clamp(28px,4vw,52px)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.paths article{border-top:1px solid #ffffff59;padding-top:22px;display:flex;flex-direction:column;align-items:flex-start}
+.paths h3{font-size:24px}.paths p{margin:8px 0 20px;color:#dfe5f5;max-width:34em}.paths .btn{margin-top:auto;min-height:48px}
+
 .places{background:var(--deep);color:#fff}
 .places .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,72px);align-items:stretch}
 .places img{width:100%;height:100%;object-fit:cover;border-radius:6px}
@@ -93,7 +100,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{line-height:44px}
  .grid{grid-template-columns:1fr}.grid img{height:200px}
  .quote .wrap,.places .wrap{grid-template-columns:1fr}.places img{max-height:420px}
 }
+@media(max-width:960px) and (min-width:761px){#nav{gap:18px}.logo img{width:176px;margin-left:-14px}#nav .btn{padding:0 16px}}
 @media(max-width:760px){
+ .paths{grid-template-columns:1fr}
  html{scroll-padding-top:76px}
  .top nav{display:none}.top .wrap{padding-block:8px;font-size:13px}
  header .wrap{min-height:64px}.logo img{width:164px;margin-left:-13px}

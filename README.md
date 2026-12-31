@@ -22,7 +22,8 @@ Luego abre http://localhost:4173.
 | Horario de la barra superior | `index.html`, bloque `top` |
 | Colores | `styles.css`, variables de `:root` |
 | Imágenes | carpeta `img/` |
+| Tutor para técnicos | carpeta `tutor-electromecanico/`, ver su `LEEME.md` |
 
 ## Publicar
 
-Sube `index.html`, `styles.css`, `app.js` e `img/` a la raíz del hosting. También funciona en GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+Sube `index.html`, `styles.css`, `app.js`, `img/` y `tutor-electromecanico/` a la raíz del hosting. También funciona en GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
