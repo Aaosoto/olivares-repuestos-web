@@ -54,6 +54,10 @@ $('refs').innerHTML=REF.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).jo
 document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t)test(t.dataset.t)});
 $('sos').onchange=e=>{S.sos=e.target.value};$('kv').onclick=()=>{K='vehiculo';load(0)};$('ka').onclick=()=>{K='alternador';load(0)};$('kp').onclick=()=>{K='partida';load(0)};
 $('next').onclick=()=>load((S.c+1)%M().C.length);
+// Las instrucciones parten abiertas y recuerdan si la persona las cerró.
+try{if(localStorage.tutorAyuda=='no')$('ayuda').open=false}catch(e){}
+$('ayuda').ontoggle=()=>{try{localStorage.tutorAyuda=$('ayuda').open?'si':'no'}catch(e){}};
+$('ay1').onclick=()=>{$('ayuda').open=false;$('paso1').scrollIntoView();$('sos').focus({preventScroll:true})};
 $('hint').onclick=()=>{const c=cs();if(S.fin)return say('assistant',c.e);say('assistant',S.hint<c.h.length?c.h[S.hint++]:'No quedan más pistas. Entrega tu mejor diagnóstico y revisa la explicación.')};
 $('ask').onclick=()=>{const q=$('q').value.trim();if(q&&!busy){$('q').value='';tutor(q)}};
 $('go').onclick=()=>{const v=$('dx').value;if(!v){$('dx').focus();return}

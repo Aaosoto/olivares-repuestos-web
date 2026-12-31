@@ -127,7 +127,16 @@ h3.g{font-size:24px;font-stretch:112%;font-weight:700;margin-top:44px;padding-bo
 .bench g[data-t]{cursor:pointer}.bench g[data-t]:hover .hl,.bench g.on .hl{stroke:var(--cu);stroke-width:4}
 .bench text{font:600 17px Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle}
 .draw{margin-block:24px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0;padding:24px 0;list-style:none}
+.ayuda{padding-block:clamp(20px,3vw,36px)}
+.ayuda summary{display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;list-style:none;font-size:26px;font-stretch:112%;font-weight:700}
+.ayuda summary::-webkit-details-marker{display:none}
+.ayuda summary::after{content:"";width:11px;height:11px;border:solid var(--red);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.ayuda [open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.goal2{font-size:17px;margin-top:8px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start;margin-bottom:24px}
+.ayuda h3{font-size:19px;margin-bottom:10px}.ayuda .card{padding:clamp(18px,2.4vw,26px)}
+.ej{margin:12px 0 0;padding-left:22px;display:grid;gap:8px}.ej .est{margin-right:2px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0;padding:24px 0 28px;list-style:none}
 .how b{display:block;font-size:20px;font-stretch:112%;margin-bottom:2px}
 .sub{color:var(--mute);margin:10px 0 22px}
 .case{margin-top:20px;padding:clamp(18px,3vw,28px);border:2px solid var(--deep);border-radius:6px}
@@ -181,7 +190,7 @@ html{scroll-padding-top:52px}
 .hero .in{min-height:0;padding-block:36px}
 .hero .lead{font-size:17px;margin:14px 0 22px}
 .sum{font-size:14px;line-height:1.35}.sum>div{padding:16px 12px}.sum b{font-size:19px}
-.mod,.split,.work .cols,.how{grid-template-columns:minmax(0,1fr)}.how{gap:14px}
+.mod,.split,.work .cols,.cols2,.how{grid-template-columns:minmax(0,1fr)}.how{gap:14px}
 }
 @media(max-width:560px){
 .find .ask{flex-direction:column}.job{grid-template-columns:minmax(0,1fr)}.read div{grid-template-columns:minmax(0,1fr)}
@@ -235,9 +244,27 @@ html{scroll-padding-top:52px}
 <div id="simu" hidden>
 <section class="hero slim"><div class="in"><div><h1>Simulador de fallas</h1>
 <p class="lead">Llega un cliente con un problema. Tú decides qué medir y descubres la causa.</p></div></div></section>
-<section class="facts"><div class="in"><ol class="how"><li><b>1. Lee el caso</b>El cliente cuenta el síntoma. Anota qué sospechas.</li><li><b>2. Mide</b>Toca una prueba y verás al tiro si el resultado es normal o no.</li><li><b>3. Diagnostica</b>Elige la causa. Si no es, te avisamos y sigues probando.</li></ol></div></section>
+<section class="quote ayuda"><div class="in"><details id="ayuda" open><summary>Cómo funciona</summary>
+<p class="goal2">Tu meta es encontrar la causa de la falla con la menor cantidad de pruebas. No hay límite de tiempo ni de intentos, y nada se rompe si te equivocas.</p>
+<ol class="how">
+<li><b>1. Lee el caso</b>Lee lo que cuenta el cliente y elige qué sospechas. Es para ti: al final verás si acertaste.</li>
+<li><b>2. Mide</b>Toca una prueba. En el mismo botón aparece la lectura y si es normal. Los minutos muestran cuánto tardaría en el taller.</li>
+<li><b>3. Diagnostica</b>Elige la causa y toca «Comprobar diagnóstico». Si no es, puedes medir más y volver a intentar.</li>
+</ol>
+<div class="cols2"><div><h3>Qué significa cada resultado</h3>
+<dl class="read"><div><dt><span class="est n">Normal</span></dt><dd>Esa parte responde bien. Sirve para descartar.</dd></div>
+<div><dt><span class="est m">Fuera de lo normal</span></dt><dd>Hay un problema ahí, pero puede ser la causa o una consecuencia de otra falla.</dd></div>
+<div><dt><span class="est i">No permite concluir</span></dt><dd>En esas condiciones la lectura no sirve. Busca otra prueba.</dd></div></dl></div>
+<div class="card"><h3>Ejemplo resuelto</h3>
+<p><b>Síntoma:</b> «A veces no hace nada al dar arranque. Si muevo los cables de la batería, parte.»</p>
+<ol class="ej"><li><b>Sospecha:</b> una mala conexión, porque mover los cables cambia el síntoma.</li>
+<li><b>Batería en reposo:</b> 12,6 V. <span class="est n">Normal</span> La batería tiene carga.</li>
+<li><b>Caída en cables y masa:</b> 3,1 V en el positivo. <span class="est m">Fuera de lo normal</span> El voltaje se pierde en el camino.</li>
+<li><b>Diagnóstico:</b> mala conexión en cables o masa. Bastaron dos pruebas y 8 minutos, sin desmontar nada.</li></ol></div></div>
+<div class="row"><button class="main" id="ay1">Entendido, empezar</button></div>
+</details></div></section>
 
-<section class="band"><div class="in">
+<section class="band" id="paso1"><div class="in">
 <h2>1. Lee el caso</h2>
 <p class="sub">Elige con qué practicar. En «Vehículo completo» no sabes de antemano qué parte falla.</p>
 <div class="row"><button id="kv" aria-pressed="true">Vehículo completo</button><button id="ka" aria-pressed="false">Alternador</button><button id="kp" aria-pressed="false">Motor de partida</button></div>
