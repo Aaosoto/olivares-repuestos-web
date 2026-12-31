@@ -62,10 +62,34 @@
   <div id="grid" class="grid"></div>
 </div></section>
 
+<section id="numero" class="band"><div class="wrap">
+  <div class="head"><h2>Dónde está el número de tu pieza</h2><p>Con ese código encontramos el mismo repuesto o su equivalente en otra marca. Estos son tres ejemplos: el lugar puede cambiar según la marca.</p></div>
+  <div class="codes">
+    <figure><div class="shot"><img src="img/numero-alternador.webp" width="900" height="905" loading="lazy" alt="Alternador Bosch visto por delante y por detrás, con la etiqueta en la tapa trasera"><span style="left:15.2%;top:49.2%;width:10.4%;height:9.9%"></span></div>
+      <img class="zoom" src="img/numero-alternador-zoom.webp" width="720" height="480" loading="lazy" alt="Acercamiento al código F 000 BL0 625">
+      <figcaption><h3>Alternador</h3><p>En la etiqueta pegada a la tapa trasera, cerca del conector.</p><p class="code">Se copia así: <b>F 000 BL0 625</b></p></figcaption></figure>
+    <figure><div class="shot"><img src="img/numero-partida.webp" width="900" height="900" loading="lazy" alt="Motor de partida Bosch en tres vistas, con la placa en el costado del cuerpo"><span style="left:43.1%;top:75.4%;width:13.3%;height:7.3%"></span></div>
+      <img class="zoom" src="img/numero-partida-zoom.webp" width="720" height="480" loading="lazy" alt="Acercamiento al código 0 001 340 501">
+      <figcaption><h3>Motor de partida</h3><p>En la placa del costado del cuerpo metálico, bajo la marca.</p><p class="code">Se copia así: <b>0 001 340 501</b></p></figcaption></figure>
+    <figure><div class="shot"><img src="img/numero-regulador.webp" width="900" height="900" loading="lazy" alt="Regulador de voltaje Gauss con el código impreso en el cuerpo"><span style="left:39.5%;top:14.6%;width:17.1%;height:16.4%"></span></div>
+      <img class="zoom" src="img/numero-regulador-zoom.webp" width="720" height="480" loading="lazy" alt="Acercamiento al código GA021">
+      <figcaption><h3>Regulador y otras piezas</h3><p>Impreso en el cuerpo de la pieza. Lo que dice 14V es el voltaje, no el código.</p><p class="code">Se copia así: <b>GA021</b></p></figcaption></figure>
+  </div>
+  <p class="tip"><b>¿No se lee?</b> Limpia la etiqueta con un paño seco y toma la foto de cerca, con buena luz. Si trae varios números, envíanos la foto y lo identificamos.</p>
+</div></section>
+
 <section id="cotizar" class="quote band"><div class="wrap">
   <div>
     <h2>Cotiza en un solo mensaje</h2>
-    <p>Mientras más datos nos des del vehículo, más rápido encontramos la pieza correcta.</p>
+    <p>Con la foto y el número de la pieza podemos cruzar los datos y encontrar tu repuesto con mayor seguridad.</p>
+    <div class="need">
+      <h3>Ten esto a mano</h3>
+      <ul>
+        <li><b>Foto de la pieza.</b> Que se vean completa, su conector y la etiqueta.</li>
+        <li><b>Número original.</b> Viene en la etiqueta o grabado en el repuesto, el alternador o el motor de partida.</li>
+      </ul>
+      <p>Para estos repuestos el VIN no basta: no siempre indica la pieza exacta.</p>
+    </div>
     <h3>Tu lista</h3>
     <ul id="list"></ul>
   </div>
@@ -76,9 +100,11 @@
       <p><label for="engine">Motor</label><input id="engine" placeholder="Ej.: 2.5 diésel"></p>
       <p><label for="branch">Sucursal</label><select id="branch"><option>Coquimbo</option><option>La Serena</option></select></p>
     </div>
-    <p><label for="note">Otro repuesto o comentario</label><textarea id="note" rows="3" placeholder="Código de la pieza, síntoma o repuesto que no viste en la lista"></textarea></p>
+    <p><label for="part">Número de la pieza original</label><input id="part" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="parth" placeholder="Cópialo tal como aparece"><small id="parth">Si está borroso o no lo encuentras, déjalo en blanco y envía la foto. <a href="#numero">Ver dónde está</a></small></p>
+    <label class="check"><input type="checkbox" id="photo" checked> Voy a enviar una foto de la pieza</label>
+    <p><label for="note">Otro repuesto o comentario</label><textarea id="note" rows="3" placeholder="Síntoma o repuesto que no viste en la lista"></textarea></p>
     <button class="btn red">Abrir en WhatsApp</button>
-    <small>Se abre WhatsApp con el mensaje escrito. Tú lo revisas y lo envías.</small>
+    <small>Se abre WhatsApp con el mensaje escrito. Envíalo y luego adjunta la foto en el mismo chat.</small>
   </form>
 </div></section>
 
@@ -100,6 +126,17 @@
     <article><h3>Ruta de formación</h3><p>14 etapas que explican, muestran y ponen a prueba. Parte por el multímetro y termina con el diagnóstico completo.</p><a class="btn red" href="tutor-electromecanico/">Empezar la ruta</a></article>
     <article><h3>Simulador de fallas</h3><p>28 casos. Lee lo que cuenta el cliente, mide y descubre si es la batería, el alternador, la partida u otra cosa.</p><a class="btn line" href="tutor-electromecanico/#simulador">Practicar un caso</a></article>
   </div>
+</div></section>
+
+<!-- Notas y cantidades tomadas de Google Maps el 31 de diciembre de 2026. Actualizarlas a mano cada cierto tiempo. -->
+<section id="resenas" class="band"><div class="wrap">
+  <h2>Lo que dicen nuestros clientes</h2>
+  <div class="reviews">
+    <blockquote><p>«Me habían dicho que eran los mejores en reparación de Alternadores y lo confirmo.»</p><footer>Mario Selim, reseña en Google, La Serena</footer></blockquote>
+    <article><h3>Coquimbo</h3><p class="score"><b>4,4</b><span class="stars" role="img" aria-label="4,4 de 5 estrellas"></span></p><p>97 reseñas en Google</p><a class="link" href="https://www.google.com/maps?cid=3370524026095587044&amp;hl=es" target="_blank" rel="noopener">Leer las reseñas<span class="sr"> de Coquimbo</span></a></article>
+    <article><h3>La Serena</h3><p class="score"><b>4,4</b><span class="stars" role="img" aria-label="4,4 de 5 estrellas"></span></p><p>37 reseñas en Google</p><a class="link" href="https://www.google.com/maps?cid=13347254766351826335&amp;hl=es" target="_blank" rel="noopener">Leer las reseñas<span class="sr"> de La Serena</span></a></article>
+  </div>
+  <p class="tip">Entre lo que más destacan están la buena atención, la rapidez y los precios claros. <small>Notas de Google Maps, diciembre de 2026.</small></p>
 </div></section>
 
 <section id="sucursales" class="places band"><div class="wrap">

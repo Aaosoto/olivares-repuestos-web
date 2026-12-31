@@ -71,14 +71,16 @@ $('find').onsubmit = e => {
 $('quote').onsubmit = e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
-  $('note').setCustomValidity(picked.size || v('note') ? '' : 'Agrega un repuesto a tu lista o descríbelo aquí.');
+  $('note').setCustomValidity(picked.size || v('note') || v('part') ? '' : 'Agrega un repuesto a tu lista o descríbelo aquí.');
   if (!$('quote').reportValidity()) return;
   const lines = ['Hola, quiero cotizar repuestos.', '',
     ...[...picked].map(n => `- ${n}`), v('note') && `Comentario: ${v('note')}`, '',
-    `Vehículo: ${[v('brand'), v('year'), v('engine')].filter(Boolean).join(', ')}`, `Sucursal: ${v('branch')}`];
+    v('part') && `Número de pieza: ${v('part')}`,
+    `Vehículo: ${[v('brand'), v('year'), v('engine')].filter(Boolean).join(', ')}`, `Sucursal: ${v('branch')}`,
+    $('photo').checked && '\nTe envío la foto de la pieza a continuación.'];
   window.open(wa(lines.filter(l => l !== false && l !== undefined).join('\n').replace(/\n{3,}/g, '\n\n')), '_blank', 'noopener');
 };
-$('note').oninput = () => $('note').setCustomValidity('');
+$('note').oninput = $('part').oninput = () => $('note').setCustomValidity('');
 
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
 $('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
