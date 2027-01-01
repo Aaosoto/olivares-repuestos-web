@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de repuestos | Olivares Repuestos</title>
+<meta name="description" content="Busca alternadores, motores de partida, bendix, reguladores, solenoides, aceites y más por código, marca o vehículo. Coquimbo y La Serena.">
+<meta name="theme-color" content="#14265c">
+<link rel="canonical" href="https://www.olivaresrepuestos.cl/catalogo/">
+<link rel="icon" href="../img/cropped-logo-borde-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+<a class="skip" href="#lista">Saltar a los resultados</a>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../img/LogoOlivares1.png" alt="Olivares Repuestos, inicio" width="1900" height="480"></a>
+  <nav class="ir" aria-label="Principal"><a href="../">Inicio</a><a class="hora" href="../reservar/">Reservar hora</a></nav>
+</div></header>
+
+<main class="wrap cat">
+  <h1>Catálogo de repuestos</h1>
+  <p class="intro">Precios con IVA. Antes de vender confirmamos el stock y que la pieza sirva para tu vehículo.</p>
+
+  <form id="filtros" role="search">
+    <p class="q"><label for="q">Vehículo, descripción o código</label><input id="q" name="q" type="search" autocomplete="off" placeholder="Ej.: bendix h100, Hilux, GA041, 10W-40"></p>
+    <button type="button" id="mas" aria-expanded="false" aria-controls="campos">Más filtros</button>
+    <div id="campos" class="campos">
+      <p><label for="producto">Producto</label><select id="producto" name="producto"><option value="">Todos</option></select></p>
+      <p><label for="marca">Marca</label><select id="marca" name="marca"><option value="">Todas</option></select></p>
+      <p><label for="sistema">Marca del sistema original</label><select id="sistema" name="sistema"><option value="">Todas</option></select></p>
+      <p><label for="cf">Código de fábrica</label><input id="cf" name="cf" autocomplete="off" autocapitalize="characters" spellcheck="false"></p>
+      <p><label for="ci">Código interno</label><input id="ci" name="ci" autocomplete="off" autocapitalize="characters" spellcheck="false"></p>
+    </div>
+    <div class="pie">
+      <label class="check"><input type="checkbox" id="disp" name="disp" value="1"> Solo disponibles</label>
+      <button type="button" id="limpiar">Limpiar filtros</button>
+    </div>
+  </form>
+
+  <p id="cuenta" class="cuenta" role="status"></p>
+  <ul id="lista" class="lista" tabindex="-1"></ul>
+  <button id="vermas" class="btn more" hidden></button>
+  <div id="nada" class="none" hidden><h2>No aparece en el catálogo, pero puede que lo tengamos</h2><p>Aquí mostramos solo una parte de nuestros repuestos.</p><p><a class="btn red" id="preguntar" href="../#cotizar">Preguntar por este repuesto</a></p></div>
+  <noscript><p>Para ver el catálogo necesitas activar JavaScript. También puedes <a href="https://wa.me/56996425528">preguntarnos por WhatsApp</a>.</p></noscript>
+</main>
+
+<dialog id="ficha" aria-labelledby="ftitulo"><div id="fcuerpo"></div></dialog>
+
+<footer><div class="wrap">
+  <p><b>Olivares Repuestos</b><br>Especialistas en electromecánica</p>
+  <nav aria-label="Pie de página"><a href="../">Inicio</a><a href="../#cotizar">Cotizar</a><a href="../reservar/">Reservar hora</a><a href="../#sucursales">Sucursales</a></nav>
+</div></footer>
+
+<a id="bar" class="bar" href="../#cotizar" hidden></a>
+<script src="../cotizacion.js"></script>
+<script src="../productos.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>

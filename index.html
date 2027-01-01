@@ -33,7 +33,7 @@
   <a class="logo" href="#main"><img src="img/LogoOlivares1.png" alt="Olivares Repuestos, inicio" width="1900" height="480"></a>
   <button id="menu" class="menu" aria-expanded="false" aria-controls="nav">Menú</button>
   <nav id="nav" aria-label="Principal">
-    <a href="#repuestos">Repuestos</a><a href="#servicios">Servicios</a><a href="reservar/">Reservar hora</a><a href="#formacion">Formación</a><a href="#sucursales">Sucursales</a>
+    <a href="catalogo/">Catálogo</a><a href="#servicios">Servicios</a><a href="reservar/">Reservar hora</a><a href="#formacion">Formación</a><a href="#sucursales">Sucursales</a>
     <a class="btn red" href="#cotizar">Cotizar repuestos</a>
   </nav>
 </div></header>
@@ -43,9 +43,9 @@
   <div>
     <h1>Especialistas en alternadores y motores de partida</h1>
     <p>Vendemos el repuesto, reparamos la pieza y la probamos en banco. En Coquimbo y La Serena.</p>
-    <form id="find" class="find" role="search">
+    <form class="find" role="search" action="catalogo/">
       <label for="q">¿Qué repuesto buscas?</label>
-      <div><input id="q" type="search" placeholder="Ej.: bendix h100, GA041, 10W-40" autocomplete="off"><button class="btn red">Buscar</button></div>
+      <div><input id="q" name="q" type="search" placeholder="Ej.: bendix h100, GA041, 10W-40" autocomplete="off"><button class="btn red">Buscar</button></div>
     </form>
   </div>
 </div></section>
@@ -57,18 +57,26 @@
 </div></section>
 
 <section id="repuestos" class="band"><div class="wrap">
-  <div class="head"><h2>Repuestos</h2><p>Toca «Cotizar» en el que necesitas y completa los datos de tu vehículo. Te confirmamos precio y disponibilidad por WhatsApp.</p></div>
-  <p id="count" class="count" hidden><span id="result" role="status"></span> <button id="clear">Ver todos</button></p>
-  <div id="grid" class="grid"></div>
-  <div id="catalogo" class="catalog">
-    <h3 id="cattitle">Catálogo</h3>
-    <p>Precios con IVA. Antes de vender confirmamos el stock y que la pieza sirva para tu vehículo.</p>
-    <div id="cats" class="chips" role="group" aria-label="Filtrar por tipo de repuesto"></div>
-    <ul id="products" class="products" aria-labelledby="cattitle"></ul>
-    <button id="more" class="btn more"></button>
+  <div class="head"><h2>Repuestos</h2><p>Busca en el catálogo por vehículo, marca o código, anota lo que necesitas y cotiza todo en un solo mensaje.</p></div>
+  <div class="grid">
+    <article><img src="img/re-ga021.jpg" alt="" loading="lazy" width="1000" height="1000"><h3>Alternador</h3><ul>
+      <li><a href="catalogo/?producto=Alternador">Alternadores completos</a></li>
+      <li><a href="catalogo/?producto=Regulador+de+voltaje">Reguladores de voltaje</a></li>
+      <li><a href="catalogo/?producto=Placa+de+diodos">Placas de diodos</a></li>
+      <li><a href="catalogo/?producto=Polea">Poleas</a></li></ul></article>
+    <article><img src="img/be-1808.jpg" alt="" loading="lazy" width="1000" height="1000"><h3>Motor de partida</h3><ul>
+      <li><a href="catalogo/?producto=Motor+de+partida">Motores de partida completos</a></li>
+      <li><a href="catalogo/?producto=Bendix">Bendix</a></li>
+      <li><a href="catalogo/?producto=Solenoide">Solenoides</a></li>
+      <li><a href="catalogo/?producto=Inducido">Inducidos</a></li>
+      <li><a href="catalogo/?producto=Porta+carbones">Porta carbones</a></li></ul></article>
+    <article><img src="img/imagenes-pagina-web.jpg" alt="" loading="lazy" width="1000" height="1000"><h3>Aceites y otros</h3><ul>
+      <li><a href="catalogo/?producto=Aceite+y+lubricante">Aceites y lubricantes</a></li>
+      <li><a href="catalogo/?producto=Rodamiento">Rodamientos</a></li>
+      <li><a href="#cotizar">Otro repuesto: pregúntanos</a></li></ul></article>
   </div>
+  <p class="todo"><a class="btn red" href="catalogo/">Ver todo el catálogo</a></p>
 </div></section>
-
 <section id="numero" class="band"><div class="wrap">
   <div class="head"><h2>Dónde está el número de tu pieza</h2><p>Con ese código encontramos el mismo repuesto o su equivalente en otra marca. Estos son tres ejemplos: el lugar puede cambiar según la marca.</p></div>
   <div class="codes">
@@ -99,7 +107,7 @@
     </div>
     <h3 id="mine" tabindex="-1">Vas a cotizar</h3>
     <ul id="list"></ul>
-    <a class="link" id="again" href="#repuestos">Agregar otro repuesto</a>
+    <a class="link" id="again" href="catalogo/">Agregar otro repuesto</a>
   </div>
   <form id="quote">
     <div class="two">
@@ -163,12 +171,12 @@
 
 <footer><div class="wrap">
   <p><b>Olivares Repuestos</b><br>Especialistas en electromecánica</p>
-  <nav aria-label="Pie de página"><a href="#repuestos">Repuestos</a><a href="#cotizar">Cotizar</a><a href="#servicios">Servicios</a><a href="tutor-electromecanico/">Tutor electromecánico</a><a href="#sucursales">Sucursales</a></nav>
+  <nav aria-label="Pie de página"><a href="catalogo/">Catálogo</a><a href="#cotizar">Cotizar</a><a href="#servicios">Servicios</a><a href="tutor-electromecanico/">Tutor electromecánico</a><a href="#sucursales">Sucursales</a></nav>
   <p>© <span id="yr">2026</span> Olivares Repuestos</p>
 </div></footer>
 
 <a id="bar" class="bar" href="#cotizar" hidden></a>
-<script src="productos.js"></script>
+<script src="cotizacion.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

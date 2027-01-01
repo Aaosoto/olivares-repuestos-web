@@ -17,7 +17,7 @@ Luego abre http://localhost:4173.
 | Cambio | Archivo |
 | --- | --- |
 | Número de WhatsApp que recibe cotizaciones | `app.js`, constante `WHATSAPP` |
-| Repuestos del catálogo | `app.js`, constante `CATS` |
+| Productos del catálogo | `productos.js` (se genera, no editar a mano). Filtros: carpeta `catalogo/` |
 | Teléfonos, correos, horarios y direcciones | `index.html`, sección `sucursales` y bloque `application/ld+json` |
 | Horario de la barra superior | `index.html`, bloque `top` |
 | Colores | `styles.css`, variables de `:root` |
@@ -26,4 +26,4 @@ Luego abre http://localhost:4173.
 
 ## Publicar
 
-Sube `index.html`, `styles.css`, `app.js`, `img/` y `tutor-electromecanico/` a la raíz del hosting. También funciona en GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+Cloudflare publica solo cada cambio de la rama conectada. La reserva de hora necesita el Worker de `worker/`.
