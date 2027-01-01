@@ -5,11 +5,11 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '');
 const codigo = s => String(s).toUpperCase().replace(/[^0-9A-ZÑ]/g, ''); // sin guiones, puntos ni espacios
 // Otras formas de pedir el mismo repuesto.
 const ALIAS = { 'Placa de diodos': 'rectificador diodo', Solenoide: 'automatico', 'Porta carbones': 'portacarbon escobillas', 'Regulador de voltaje': 'regulador', 'Motor de partida': 'arranque burro', 'Aceite y lubricante': 'aceite lubricante' };
-const PAGINA = 40, CAMPOS = ['q', 'producto', 'marca', 'sistema', 'cf', 'ci'];
+const PAGINA = 40, CAMPOS = ['q', 'producto', 'marca', 'sistema', 'ci', 'cf'];
 
 const TODOS = PRODUCTOS.map(p => {
   const nombre = [p.t, p.m].filter(Boolean).join(' '), texto = `${nombre} ${ALIAS[p.t] || ''} ${p.e || ''} ${p.f} ${p.c} ${p.d}`;
-  return { ...p, nombre, etiqueta: `${nombre} ${p.f} (código ${p.c})`, tipo: norm(`${nombre} ${ALIAS[p.t] || ''}`),
+  return { ...p, nombre, etiqueta: `${nombre}, código ${p.c} (fábrica ${p.f})`, tipo: norm(`${nombre} ${ALIAS[p.t] || ''}`),
     todo: norm(texto), palabras: texto.split(/[^\p{L}\d]+/u).map(norm), cf: codigo(p.f), ci: codigo(p.c), cd: codigo(p.d) };
 });
 let hallados = [], visibles = PAGINA;
@@ -51,7 +51,7 @@ function dibujar() {
   $('lista').innerHTML = hallados.slice(0, visibles).map(p => `<li>
     <div class="foto">${foto(p)}</div>
     <div class="datos"><h2><button class="abrir" data-ver="${esc(p.c)}">${esc(p.nombre)}</button></h2>
-      <p class="ref">${esc(p.f)}<small>Código ${esc(p.c)}</small></p><p class="desc">${p.e ? `<b>${esc(p.e)}</b> · ` : ''}${esc(p.d)}</p></div>
+      <p class="ref">${esc(p.c)}<small>Fábrica: ${esc(p.f)}</small></p><p class="desc">${p.e ? `<b>${esc(p.e)}</b> · ` : ''}${esc(p.d)}</p></div>
     ${precio(p)}${boton(p)}</li>`).join('');
   $('vermas').hidden = n <= visibles;
   $('vermas').textContent = `Ver más (${n - visibles})`;
@@ -74,7 +74,7 @@ function ver(c) {
   const p = TODOS.find(x => x.c === c);
   $('fcuerpo').innerHTML = `<div class="ftop"><h2 id="ftitulo">${esc(p.nombre)}</h2><button class="cerrar" data-cerrar>Cerrar</button></div>
     <div class="fdos"><div class="foto">${foto(p, true)}</div><div>
-      <dl><dt>Código de fábrica</dt><dd>${esc(p.f)}</dd><dt>Código interno</dt><dd>${esc(p.c)}</dd>${p.e ? `<dt>Marca del sistema original</dt><dd>${esc(p.e)}</dd>` : ''}</dl>
+      <dl><dt>Código interno</dt><dd>${esc(p.c)}</dd><dt>Código de fábrica</dt><dd>${esc(p.f)}</dd>${p.e ? `<dt>Marca del sistema original</dt><dd>${esc(p.e)}</dd>` : ''}</dl>
       <p class="det">${esc(p.d)}</p>${precio(p)}${boton(p)}</div></div>`;
   marcar();
   $('ficha').showModal();
