@@ -5,7 +5,7 @@ export const CONFIG = {
     coquimbo: { nombre: 'Coquimbo', direccion: 'Av. Baquedano 1041' },
     'la-serena': { nombre: 'La Serena', direccion: 'Av. Francisco de Aguirre 0135' },
   },
-  servicios: ['Cambio de aceite', 'Alternador y partida', 'Mantención', 'Scanner'],
+  servicios: ['Cambio de aceite', 'Alternador y motor de partida', 'Mantención', 'Scanner'],
   dias: [1, 2, 3, 4, 5], // lunes a viernes
   // Feriados de Chile que caen de lunes a viernes. Agregar los de cada año nuevo.
   feriados: ['2027-01-01', '2027-03-26', '2027-05-21', '2027-06-21', '2027-06-28', '2027-07-16', '2027-09-17', '2027-10-11', '2027-11-01', '2027-12-08'],

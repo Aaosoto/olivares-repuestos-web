@@ -22,7 +22,7 @@ a{color:inherit;text-underline-offset:4px}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:80px;gap:24px}
 .logo img{width:216px;margin-left:-18px}
-#nav{display:flex;align-items:center;gap:32px;font-weight:600}
+#nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px);font-weight:600;white-space:nowrap}
 #nav a:not(.btn){text-decoration:none;line-height:44px}#nav a:not(.btn):hover{color:var(--red)}
 .menu{display:none;min-height:44px;padding:0 16px;background:none;border:1.5px solid var(--deep);border-radius:4px;color:var(--deep);font:650 16px Archivo,Arial,sans-serif}
 
@@ -131,14 +131,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{line-height:44px}
  .codes{grid-template-columns:1fr}.codes figure{display:grid;grid-template-columns:1fr 1fr}.codes figure>*{align-self:center}.codes figcaption{grid-column:1/-1}.zoom{border:3px solid var(--red)}
  .quote .wrap,.places .wrap{grid-template-columns:1fr}.places img{max-height:420px}
 }
-@media(max-width:960px) and (min-width:761px){#nav{gap:18px}.logo img{width:176px;margin-left:-14px}#nav .btn{padding:0 16px}}
+@media(max-width:960px){
+ .menu{display:block}#nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--rule);padding:12px max(4vw,16px) 20px;flex-direction:column;align-items:stretch;gap:4px}
+ #nav.open{display:flex}
+}
 @media(max-width:760px){
  .paths{grid-template-columns:1fr}
  html{scroll-padding-top:76px}
  .top nav{display:none}.top .wrap{padding-block:8px;font-size:13px}
  header .wrap{min-height:64px}.logo img{width:164px;margin-left:-13px}
- .menu{display:block}#nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--rule);padding:12px max(4vw,16px) 20px;flex-direction:column;align-items:stretch;gap:4px}
- #nav.open{display:flex}
  .hero::before{inset:0 0 auto;height:270px;background:linear-gradient(0deg,var(--night),#0c173800 60%),url(img/1.jpg) center 40%/cover}
  .hero .wrap{min-height:0;padding-block:210px 36px}.hero p{font-size:17px;margin:14px 0 22px}
  .facts .wrap{grid-template-columns:1fr}.facts p{padding:14px 0;border:0;border-top:1px solid #ffffff40}.facts b{font-size:19px}
